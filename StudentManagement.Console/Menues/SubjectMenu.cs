@@ -54,30 +54,17 @@ public class SubjectMenu
 
     private void AddSubject()
     {
-        Console.Write("Subject ID: ");
-
-        if (!int.TryParse(Console.ReadLine(), out int id))
-        {
-            Console.WriteLine("Invalid ID.");
-            return;
-        }
-
-        if (_subjectService.GetSubject(id) != null)
-        {
-            Console.WriteLine("A subject with this ID already exists.");
-            return;
-        }
-
         Console.Write("Subject Name: ");
         string name = Console.ReadLine() ?? "";
 
-        _subjectService.AddSubject(new Subject
+        var subject = new Subject
         {
-            Id = id,
             Name = name
-        });
+        };
 
-        Console.WriteLine("Subject added successfully.");
+        _subjectService.AddSubject(subject);
+
+        Console.WriteLine($"Subject added successfully! Generated ID: {subject.Id}");
     }
 
     private void ViewAllSubjects()

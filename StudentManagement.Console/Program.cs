@@ -1,7 +1,7 @@
-﻿
-using ConsoleApp.DependencyInjection;
+﻿using ConsoleApp.DependencyInjection;
 using ConsoleApp.Menus;
 using Microsoft.Extensions.DependencyInjection;
+
 
 var services = new ServiceCollection();
 

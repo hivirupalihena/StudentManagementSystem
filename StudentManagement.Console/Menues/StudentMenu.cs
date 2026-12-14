@@ -56,19 +56,6 @@ public class StudentMenu
 
     private void AddStudent()
     {
-        Console.Write("Student ID: ");
-        if (!int.TryParse(Console.ReadLine(), out int id))
-        {
-            Console.WriteLine("Invalid ID.");
-            return;
-        }
-
-        if (_studentService.GetStudent(id) != null)
-        {
-            Console.WriteLine("A student with this ID already exists.");
-            return;
-        }
-
         Console.Write("Student Name: ");
         string name = Console.ReadLine() ?? "";
 
@@ -84,14 +71,14 @@ public class StudentMenu
 
         var student = new Student
         {
-            Id = id,
             Name = name,
             DateOfBirth = dob,
             Address = address
         };
 
         _studentService.AddStudent(student);
-        Console.WriteLine("Student added successfully.");
+
+        Console.WriteLine($"Student added successfully! Generated ID: {student.Id}");
     }
 
     private void ViewAllStudents()

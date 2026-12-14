@@ -1,33 +1,42 @@
 ﻿using Application.Interfaces;
 using Domain.Entities;
+using StudentManagement.Infrastructure.Data;
 
-namespace Infrastructure.Repositories;
+namespace StudentManagement.Infrastructure.Repositories;
 
 public class StudentSubjectRepository : IStudentSubjectRepository
 {
-    private readonly List<StudentSubject> _enrollments = new();
+    private readonly StudentDbContext _context;
+
+    public StudentSubjectRepository(StudentDbContext context)
+    {
+        _context = context;
+    }
 
     public void Add(StudentSubject studentSubject)
     {
-        _enrollments.Add(studentSubject);
+        _context.StudentSubjects.Add(studentSubject);
+        _context.SaveChanges();
     }
 
     public IEnumerable<StudentSubject> GetByStudentId(int studentId)
     {
-        return _enrollments
-            .Where(e => e.StudentId == studentId);
+        return _context.StudentSubjects
+            .Where(ss => ss.StudentId == studentId)
+            .ToList();
     }
 
     public IEnumerable<StudentSubject> GetBySubjectId(int subjectId)
     {
-        return _enrollments
-            .Where(e => e.SubjectId == subjectId);
+        return _context.StudentSubjects
+            .Where(ss => ss.SubjectId == subjectId)
+            .ToList();
     }
 
     public bool Exists(int studentId, int subjectId)
     {
-        return _enrollments.Any(e =>
-            e.StudentId == studentId &&
-            e.SubjectId == subjectId);
+        return _context.StudentSubjects
+            .Any(ss => ss.StudentId == studentId &&
+                       ss.SubjectId == subjectId);
     }
 }

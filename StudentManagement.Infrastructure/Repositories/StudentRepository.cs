@@ -1,40 +1,46 @@
 ﻿using Application.Interfaces;
 using Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using StudentManagement.Infrastructure.Data;
 
-namespace Infrastructure.Repositories;
+namespace StudentManagement.Infrastructure.Repositories;
 
 public class StudentRepository : IStudentRepository
 {
-    private readonly List<Student> _students = new();
+    private readonly StudentDbContext _context;
+
+    public StudentRepository(StudentDbContext context)
+    {
+        _context = context;
+    }
 
     public void Add(Student student)
     {
-        _students.Add(student);
+        _context.Students.Add(student);
+        _context.SaveChanges();
     }
 
     public Student? GetById(int id)
     {
-        return _students.FirstOrDefault(s => s.Id == id);
+        return _context.Students
+            .Include(s => s.StudentSubjects)
+            .FirstOrDefault(s => s.Id == id);
     }
 
     public IEnumerable<Student> GetAll()
     {
-        return _students;
+        return _context.Students.ToList();
     }
 
     public void Update(Student student)
     {
-        var existingStudent = GetById(student.Id);
-
-        if (existingStudent != null)
-        {
-            int index = _students.IndexOf(existingStudent);
-            _students[index] = student;
-        }
+        _context.Students.Update(student);
+        _context.SaveChanges();
     }
 
     public void Delete(Student student)
     {
-        _students.Remove(student);
+        _context.Students.Remove(student);
+        _context.SaveChanges();
     }
 }
