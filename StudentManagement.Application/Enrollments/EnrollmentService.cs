@@ -45,6 +45,18 @@ public class EnrollmentService
         _enrollmentRepository.Add(enrollment);
     }
 
+    public void UnassignStudentFromSubject(int studentId, int subjectId)
+    {
+        var enrollment = _enrollmentRepository
+            .GetByStudentId(studentId)
+            .FirstOrDefault(ss => ss.SubjectId == subjectId);
+
+        if (enrollment == null)
+            throw new Exception("Enrollment not found.");
+
+        _enrollmentRepository.Delete(enrollment);
+    }
+
     public IEnumerable<StudentSubject> GetStudentEnrollments(int studentId)
     {
         return _enrollmentRepository.GetByStudentId(studentId);

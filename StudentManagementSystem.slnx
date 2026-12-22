@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="StudentManagement.API/StudentManagement.API.csproj" Id="f73631c5-3d49-420a-acc1-c2ecd54c52eb" />
   <Project Path="StudentManagement.Application/StudentManagement.Application.csproj" />
   <Project Path="StudentManagement.Console/StudentManagement.Console.csproj" />
   <Project Path="StudentManagement.Domain/StudentManagement.Domain.csproj" />

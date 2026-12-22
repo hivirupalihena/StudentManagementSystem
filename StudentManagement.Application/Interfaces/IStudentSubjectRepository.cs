@@ -6,6 +6,8 @@ public interface IStudentSubjectRepository
 {
     void Add(StudentSubject studentSubject);
 
+    void Delete(StudentSubject studentSubject);
+
     IEnumerable<StudentSubject> GetByStudentId(int studentId);
 
     IEnumerable<StudentSubject> GetBySubjectId(int subjectId);

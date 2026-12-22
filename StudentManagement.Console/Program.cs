@@ -2,12 +2,11 @@
 using ConsoleApp.Menus;
 using Microsoft.Extensions.DependencyInjection;
 
-
 var services = new ServiceCollection();
 
-services.AddApplicationServices();
+services.AddConsoleServices();
 
-var serviceProvider = services.BuildServiceProvider();
+using var serviceProvider = services.BuildServiceProvider();
 
 var studentService = serviceProvider.GetRequiredService<Application.Students.StudentService>();
 var subjectService = serviceProvider.GetRequiredService<Application.Subjects.SubjectService>();
@@ -30,9 +29,8 @@ while (true)
 
     Console.WriteLine("1. Manage Students");
     Console.WriteLine("2. Manage Subjects");
-    Console.WriteLine("3. Assign Student to Subject");
-    Console.WriteLine("4. View Student Enrollments");
-    Console.WriteLine("5. Exit");
+    Console.WriteLine("3. Manage Enrollments");
+    Console.WriteLine("4. Exit");
 
     Console.Write("\nSelect an option: ");
 
@@ -47,14 +45,10 @@ while (true)
             break;
 
         case "3":
-            enrollmentMenu.AssignStudent();
+            enrollmentMenu.Run();
             break;
 
         case "4":
-            enrollmentMenu.ViewStudentEnrollments();
-            break;
-
-        case "5":
             Console.WriteLine("Thank you for using the system.");
             return;
 

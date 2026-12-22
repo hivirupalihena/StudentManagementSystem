@@ -21,6 +21,41 @@ public class EnrollmentMenu
         _subjectService = subjectService;
     }
 
+    public void Run()
+    {
+        while (true)
+        {
+            Console.WriteLine("\n========== ENROLLMENT MANAGEMENT ==========");
+            Console.WriteLine("1. Assign Student to Subject");
+            Console.WriteLine("2. View Student Enrollments");
+            Console.WriteLine("3. Unassign Student from Subject");
+            Console.WriteLine("4. Back to Main Menu");
+            Console.Write("Select an option: ");
+
+            switch (Console.ReadLine())
+            {
+                case "1":
+                    AssignStudent();
+                    break;
+
+                case "2":
+                    ViewStudentEnrollments();
+                    break;
+
+                case "3":
+                    UnassignStudent();
+                    break;
+
+                case "4":
+                    return;
+
+                default:
+                    Console.WriteLine("Invalid option.");
+                    break;
+            }
+        }
+    }
+
     public void AssignStudent()
     {
         Console.Write("Enter Student ID: ");
@@ -87,5 +122,33 @@ public class EnrollmentMenu
 
         if (!found)
             Console.WriteLine("No subjects found for this student.");
+    }
+    public void UnassignStudent()
+    {
+        Console.Write("Enter Student ID: ");
+
+        if (!int.TryParse(Console.ReadLine(), out int studentId))
+        {
+            Console.WriteLine("Invalid Student ID.");
+            return;
+        }
+
+        Console.Write("Enter Subject ID: ");
+
+        if (!int.TryParse(Console.ReadLine(), out int subjectId))
+        {
+            Console.WriteLine("Invalid Subject ID.");
+            return;
+        }
+
+        try
+        {
+            _enrollmentService.UnassignStudentFromSubject(studentId, subjectId);
+            Console.WriteLine("Student unassigned from subject successfully.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
     }
 }

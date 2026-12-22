@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces;
 using Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 using StudentManagement.Infrastructure.Data;
 
 namespace StudentManagement.Infrastructure.Repositories;
@@ -22,6 +23,7 @@ public class StudentSubjectRepository : IStudentSubjectRepository
     public IEnumerable<StudentSubject> GetByStudentId(int studentId)
     {
         return _context.StudentSubjects
+            .Include(ss => ss.Subject)
             .Where(ss => ss.StudentId == studentId)
             .ToList();
     }
@@ -38,5 +40,11 @@ public class StudentSubjectRepository : IStudentSubjectRepository
         return _context.StudentSubjects
             .Any(ss => ss.StudentId == studentId &&
                        ss.SubjectId == subjectId);
+    }
+
+    public void Delete(StudentSubject studentSubject)
+    {
+        _context.StudentSubjects.Remove(studentSubject);
+        _context.SaveChanges();
     }
 }
