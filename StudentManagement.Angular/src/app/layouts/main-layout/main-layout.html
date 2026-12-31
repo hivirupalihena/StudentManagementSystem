@@ -1,0 +1,66 @@
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+
+    <!-- Brand -->
+    <div class="brand">
+      <div class="brand-icon">S</div>
+
+      <div class="brand-text">
+        <h2>Students</h2>
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation-section">
+
+      <span class="section-label">MAIN MENU</span>
+
+      <nav>
+        <a routerLink="/dashboard"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
+          <span class="nav-icon">▦</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a routerLink="/students" routerLinkActive="active">
+          <span class="nav-icon">♙</span>
+          <span>Students</span>
+        </a>
+
+        <a routerLink="/subjects" routerLinkActive="active">
+          <span class="nav-icon">▤</span>
+          <span>Subjects</span>
+        </a>
+
+        <a routerLink="/enrollments" routerLinkActive="active">
+          <span class="nav-icon">⇄</span>
+          <span>Enrollments</span>
+        </a>
+      </nav>
+
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      <button class="logout-button" (click)="logout()">
+        <span>↪</span>
+        Logout
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <div class="content-shell">
+      <router-outlet />
+    </div>
+
+  </main>
+
+</div>

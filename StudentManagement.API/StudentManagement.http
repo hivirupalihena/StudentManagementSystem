@@ -1,0 +1,140 @@
+
+@baseUrl = https://localhost:7289
+
+# Variables populated from POST responses
+@studentId = 0
+@subjectId = 0
+
+
+@baseUrl = https://localhost:7289
+
+GET https://localhost:7289/api/Dashboard
+Authorization: Bearer {{access_token}}
+
+### Test authenticated Student endpoint
+GET {{baseUrl}}/api/Student
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IkVnRE9VM09jVnB4WTdRV1hLRGlHZXNkWmlnMCIsImtpZCI6IkVnRE9VM09jVnB4WTdRV1hLRGlHZXNkWmlnMCJ9.eyJhdWQiOiJhcGk6Ly9mNGE3ODAxOC0yZjM5LTRjNDAtOTEyOS1iYTI5MjBjNzRjZmIiLCJpc3MiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC80YzFmODY5Mi1iNWI3LTQ2ZjUtYmM4Mi0yMzMwZDU5YTczOGQvIiwiaWF0IjoxNzk4MTEwODEyLCJuYmYiOjE3OTgxMTA4MTIsImV4cCI6MTc5ODExNTcwNSwiYWNyIjoiMSIsImFpbyI6IkFXUUFtLzhmQUFBQWh0MUhYMFBiZHVoVHU3dUF4bVlhcnlKSnFORXJKdGNka0hjS295Wmlhcnhpek1Qd2ZKNWcxNXZuVCtrUXVoQXVFdzhLZGpMNGUyblc4Z2x5OVFoek9zWitjcGpUSGlRLzBCK3JqYmptYnpncUpQV3FaeWQwby9mNjhrZzlOaElGIiwiYW1yIjpbInB3ZCJdLCJhcHBpZCI6IjkwZjQxYTlmLTMwMDktNDYzZC1iOTZkLTIyZjZlOWIwNTc3YyIsImFwcGlkYWNyIjoiMCIsImZhbWlseV9uYW1lIjoiUGFsaWhlbmEiLCJnaXZlbl9uYW1lIjoiSGl2aXJ1IiwiaXBhZGRyIjoiMTI0LjQzLjE3LjE0MSIsIm5hbWUiOiJIaXZpcnUgUGFsaWhlbmEiLCJvaWQiOiJhNjU3NWIwYi1lOTgwLTRjMjMtOTI5Yi0zZTBhYzY5OGM5ZTkiLCJyaCI6IjEuQVhJQWtvWWZUTGUxOVVhOGdpTXcxWnB6alJpQXBfUTVMMEJNa1NtNktTREhUUHNBQUx4eUFBLiIsInNjcCI6ImFjY2Vzc19hc191c2VyIiwic2lkIjoiMDBiYWNjNmEtZTg5ZS01NWQ0LTM5NjctODZmMjMyNjNjYzUwIiwic3ViIjoiRjVUcnI3TkNGUEFVWThTQ25NTEVxQURqRS1XVFk1UWFuVW0wVkZJZC03YyIsInRpZCI6IjRjMWY4NjkyLWI1YjctNDZmNS1iYzgyLTIzMzBkNTlhNzM4ZCIsInVuaXF1ZV9uYW1lIjoiaGl2aXJ1cEBib2FyZHBhYy5vcmciLCJ1cG4iOiJoaXZpcnVwQGJvYXJkcGFjLm9yZyIsInV0aSI6ImlyeVBmdkMzTzBlMzhQRkZEMk5tQUEiLCJ2ZXIiOiIxLjAiLCJ4bXNfZnRkIjoiNTktVlQ3U0wxa3ZlQmFnNzlrdmRqZnRoSG5VYWU4d2VsX1JMYmN3d29rY0JhMjl5WldGalpXNTBjbUZzTFdSemJYTSJ9.PKt8EN5Al5e20YNRCbOeRyj9ShUOgcZ6KxJ92IrF95_YB-gmUTPC8YyOGeLffL306QE448jSqkErj9nhD7CLC6IdnIwo9nHQUlRJ153kIAt4MViV_kZKl6PK-G3yvIqfI88rHLvS_UGUjT6nz4Z8rYPNDJv9LBwJe6CBhHqvQ4QB3nFILr2X5YKYGv2NSkli9NGvb0MiOC4fNJlZqbyB1hhFpeD2AVzwBlNL_xrI3aKDOMJV4TdGKBzQaTygzZ28gYtm-Pv83XvgvpOBj_EbQpV88zyOsyG35zEy3j7BN4awNAY2nM0PTEqWUCE9i5nUnjYWy3oo_Sp7VE3Sin5alg
+##################################################
+# 1. STUDENT ENDPOINTS
+##################################################
+
+### 1. Create a student
+# Expected: 201 Created
+POST {{baseUrl}}/api/Student
+Content-Type: application/json
+
+{
+    "name": "John Doe",
+    "dateOfBirth": "2002-05-15",
+    "address": "Colombo, Sri Lanka"
+}
+
+### 2. Get all students
+# Expected: 200 OK
+GET {{baseUrl}}/api/Student
+
+### 3. Get student by ID
+# Expected: 200 OK
+@studentId = 4
+GET {{baseUrl}}/api/Student/{{studentId}}
+
+### 4. Update student
+# Expected: 204 No Content
+PUT {{baseUrl}}/api/Student/{{studentId}}
+Content-Type: application/json
+
+{
+    "name": "John Doe Updated",
+    "dateOfBirth": "2002-05-15",
+    "address": "Mount Lavinia, Sri Lanka"
+}
+
+### 5. Get non-existing student
+# Expected: 404 Not Found
+GET {{baseUrl}}/api/Student/999999
+
+##################################################
+# 2. SUBJECT ENDPOINTS
+##################################################
+
+### 6. Create a subject
+# Expected: 201 Created
+POST {{baseUrl}}/api/Subject
+Content-Type: application/json
+
+{
+    "name": "Mathematics"
+}
+
+
+### 7. Get all subjects
+# Expected: 200 OK
+GET {{baseUrl}}/api/Subject
+
+### 8. Get subject by ID
+# Expected: 200 OK
+@subjectId = 3
+GET {{baseUrl}}/api/Subject/{{subjectId}}
+
+### 9. Update subject
+# Expected: 204 No Content
+PUT {{baseUrl}}/api/Subject/{{subjectId}}
+Content-Type: application/json
+
+{
+    "name": "Science"
+}
+
+### 10. Get non-existing subject
+# Expected: 404 Not Found
+GET {{baseUrl}}/api/Subject/999999
+
+##################################################
+# 3. ENROLLMENT ENDPOINTS
+##################################################
+
+### 11. Assign student to subject
+# Expected: 200 OK
+@studentId = 4
+@subjectId = 3
+POST {{baseUrl}}/api/students/{{studentId}}/subjects/{{subjectId}}
+
+### 12. View student's enrollments
+# Expected: 200 OK
+GET {{baseUrl}}/api/students/{{studentId}}/subjects
+
+### 13. Try assigning the same subject again
+# Expected with current code: 400 Bad Request
+POST {{baseUrl}}/api/students/{{studentId}}/subjects/{{subjectId}}
+
+### 14. Unassign student from subject
+# Expected: 204 No Content
+DELETE {{baseUrl}}/api/students/{{studentId}}/subjects/{{subjectId}}
+
+### 15. Try unassigning again
+# Expected with current code: 400 Bad Request
+DELETE {{baseUrl}}/api/students/{{studentId}}/subjects/{{subjectId}}
+
+### 16. Assign using non-existing student
+# Expected with current code: 400 Bad Request
+POST {{baseUrl}}/api/students/999999/subjects/{{subjectId}}
+
+##################################################
+# 4. DELETE ENDPOINTS
+##################################################
+
+### 17. Delete student
+# Expected: 204 No Content
+DELETE {{baseUrl}}/api/Student/{{studentId}}
+
+### 18. Delete subject
+# Expected: 204 No Content
+DELETE {{baseUrl}}/api/Subject/{{subjectId}}
+
+### 19. Get deleted student
+# Expected: 404 Not Found
+GET {{baseUrl}}/api/Student/{{studentId}}
+
+### 20. Get deleted subject
+# Expected: 404 Not Found
+GET {{baseUrl}}/api/Subject/{{subjectId}}

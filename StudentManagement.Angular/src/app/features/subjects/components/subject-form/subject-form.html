@@ -1,0 +1,20 @@
+<h2>Add New Subject</h2>
+
+<form (ngSubmit)="addSubject()">
+  <div>
+    <label for="subjectName">Subject Name</label>
+    <input id="subjectName"
+           type="text"
+           name="subjectName"
+           [(ngModel)]="newSubject.name"
+           required />
+  </div>
+
+  <button type="submit" [disabled]="isSaving()">
+    {{ isSaving() ? 'Adding...' : 'Add Subject' }}
+  </button>
+
+  @if (errorMessage()) {
+  <p>{{ errorMessage() }}</p>
+  }
+</form>

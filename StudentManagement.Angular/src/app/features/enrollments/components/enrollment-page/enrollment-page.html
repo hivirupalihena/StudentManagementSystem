@@ -1,0 +1,90 @@
+<h2>Enrollment Management</h2>
+
+<div>
+  <label for="studentSelect">Select Student</label>
+
+  <select id="studentSelect"
+          [(ngModel)]="selectedStudentId"
+          (ngModelChange)="onStudentChanged($event)">
+    <option [ngValue]="null">-- Select a student --</option>
+
+    @for (student of students(); track student.id) {
+    <option [ngValue]="student.id">
+      {{ student.name }} (ID: {{ student.id }})
+    </option>
+    }
+  </select>
+</div>
+
+@if (selectedStudentId !== null) {
+
+<hr />
+
+<h3>Assign a Subject</h3>
+
+<div>
+  <label for="subjectSelect">Select Subject</label>
+
+  <select id="subjectSelect"
+          [(ngModel)]="selectedSubjectId">
+    <option [ngValue]="null">-- Select a subject --</option>
+
+    @for (subject of subjects(); track subject.id) {
+    <option [ngValue]="subject.id">
+      {{ subject.name }}
+    </option>
+    }
+  </select>
+
+  <button (click)="assignSubject()"
+          [disabled]="selectedSubjectId === null">
+    Assign Subject
+  </button>
+</div>
+
+<hr />
+
+<h3>Enrolled Subjects</h3>
+
+  @if (isLoading()) {
+<p>Loading enrollments...</p>
+  }
+  @else if (enrollments().length === 0) {
+<p>This student has no enrolled subjects.</p>
+  }
+  @else {
+<table>
+  <thead>
+    <tr>
+      <th>Subject ID</th>
+      <th>Subject Name</th>
+      <th>Enrollment Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (enrollment of enrollments(); track enrollment.subjectId) {
+    <tr>
+      <td>{{ enrollment.subjectId }}</td>
+      <td>{{ enrollment.subjectName }}</td>
+      <td>{{ enrollment.enrolledDate | date:'mediumDate' }}</td>
+      <td>
+        <button (click)="unassignSubject(enrollment)">
+          Unassign
+        </button>
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>
+  }
+}
+
+@if (operationMessage()) {
+<p>{{ operationMessage() }}</p>
+}
+
+@if (errorMessage()) {
+<p>{{ errorMessage() }}</p>
+}

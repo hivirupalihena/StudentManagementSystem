@@ -130,7 +130,7 @@ public class StudentMenu
         Console.Write($"New Name ({student.Name}): ");
         string? name = Console.ReadLine();
 
-        Console.Write($"New Date of Birth ({student.DateOfBirth}): ");
+        Console.Write($"New Date of Birth ({student.DateOfBirth}) (yyyy-mm-dd): ");
         string? dobInput = Console.ReadLine();
 
         Console.Write($"New Address ({student.Address}): ");

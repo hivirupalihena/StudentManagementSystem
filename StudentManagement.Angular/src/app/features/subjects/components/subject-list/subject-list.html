@@ -1,0 +1,57 @@
+<app-subject-form (subjectCreated)="loadSubjects()" />
+
+<h2>Subject Records</h2>
+
+@if (operationError()) {
+<p>{{ operationError() }}</p>
+}
+
+@if (isLoading()) {
+<p>Loading subjects...</p>
+}
+@else if (errorMessage()) {
+<p>{{ errorMessage() }}</p>
+<button (click)="loadSubjects()">Retry</button>
+}
+@else if (subjects().length === 0) {
+<p>No subjects found.</p>
+}
+@else {
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Subject Name</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (subject of subjects(); track subject.id) {
+    <tr>
+      <td>{{ subject.id }}</td>
+
+      @if (editingSubjectId() === subject.id) {
+      <td>
+        <input type="text"
+               name="editSubjectName"
+               [(ngModel)]="editSubject.name"
+               required />
+      </td>
+      <td>
+        <button (click)="saveSubject()">Save</button>
+        <button (click)="cancelEditing()">Cancel</button>
+      </td>
+      }
+      @else {
+      <td>{{ subject.name }}</td>
+      <td>
+        <button (click)="startEditing(subject)">Edit</button>
+        <button (click)="deleteSubject(subject)">Delete</button>
+      </td>
+      }
+    </tr>
+    }
+  </tbody>
+</table>
+}

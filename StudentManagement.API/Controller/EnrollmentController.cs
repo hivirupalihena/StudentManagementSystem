@@ -1,9 +1,13 @@
 ﻿using Application.Enrollments;
 using Application.Students;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Web.Resource;
 
 namespace StudentManagement.API.Controllers;
 
+[Authorize]
+[RequiredScope("access_as_user")]
 [ApiController]
 [Route("api/students/{studentId}/subjects")]
 public class EnrollmentController : ControllerBase

@@ -1,10 +1,14 @@
 ﻿using Application.Subjects;
 using Domain.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Web.Resource;
 using StudentManagement.API.DTOs.Subjects;
 
 namespace StudentManagement.API.Controllers;
 
+[Authorize]
+[RequiredScope("access_as_user")]
 [ApiController]
 [Route("api/[controller]")]
 public class SubjectController : ControllerBase

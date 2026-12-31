@@ -1,0 +1,81 @@
+<app-student-form (studentCreated)="loadStudents()" />
+
+<h2>Student Records</h2>
+
+@if (operationError()) {
+<p>{{ operationError() }}</p>
+}
+
+@if (isLoading()) {
+<p>Loading students...</p>
+}
+@else if (errorMessage()) {
+<p>{{ errorMessage() }}</p>
+<button (click)="loadStudents()">Retry</button>
+}
+@else if (students().length === 0) {
+<p>No students found.</p>
+}
+@else {
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Date of Birth</th>
+      <th>Age</th>
+      <th>Address</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (student of students(); track student.id) {
+    <tr>
+      <td>{{ student.id }}</td>
+
+      @if (editingStudentId() === student.id) {
+      <td>
+        <input type="text"
+               name="editName"
+               [(ngModel)]="editStudent.name"
+               required />
+      </td>
+
+      <td>
+        <input type="date"
+               name="editDateOfBirth"
+               [(ngModel)]="editStudent.dateOfBirth"
+               required />
+      </td>
+
+      <td>{{ student.age }}</td>
+
+      <td>
+        <input type="text"
+               name="editAddress"
+               [(ngModel)]="editStudent.address"
+               required />
+      </td>
+
+      <td>
+        <button (click)="saveStudent()">Save</button>
+        <button (click)="cancelEditing()">Cancel</button>
+      </td>
+      }
+      @else {
+      <td>{{ student.name }}</td>
+      <td>{{ student.dateOfBirth }}</td>
+      <td>{{ student.age }}</td>
+      <td>{{ student.address }}</td>
+
+      <td>
+        <button (click)="startEditing(student)">Edit</button>
+        <button (click)="deleteStudent(student)">Delete</button>
+      </td>
+      }
+    </tr>
+    }
+  </tbody>
+</table>
+}

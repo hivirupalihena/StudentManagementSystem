@@ -1,0 +1,41 @@
+<main class="login-page">
+  <section class="login-card">
+
+    <div class="brand">
+      <div class="brand-icon">SM</div>
+      <span>Student Management System</span>
+    </div>
+
+    <div class="login-content">
+      <p class="eyebrow">WELCOME</p>
+
+      <h1>Manage students.<br />Simplify education.</h1>
+
+      <p class="description">
+        Sign in to access the Student Management System
+        and manage students, subjects and enrollments.
+      </p>
+
+      <button type="button"
+              class="login-button"
+              [disabled]="isLoading()"
+              (click)="login()">
+        @if (isLoading()) {
+        Signing in...
+        } @else {
+        <span>Sign in with Microsoft</span>
+        }
+      </button>
+
+      @if (errorMessage()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+      }
+
+      <p class="security-note">
+        <span>🔒</span>
+        Secure authentication powered by Microsoft Entra ID
+      </p>
+    </div>
+
+  </section>
+</main>
